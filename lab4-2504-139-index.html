@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>数字图书展销平台 - 登录弹窗 | lab4</title>
+    <link rel="stylesheet" href="CSS/lab4-2504-139-index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 头部 -->
+        <header class="main-header">
+            <div class="logo-area">
+                <img src="img/logo.jpg" alt="数字图书展销平台" class="logo-img">
+                <span class="logo-text">墨香书苑</span>
+            </div>
+            <div class="header-actions">
+                <div class="search-wrapper">
+                    <input type="text" placeholder="搜索热门图书..." class="search-input">
+                    <button class="icon-btn search-icon" aria-label="搜索">🔍</button>
+                </div>
+                <button class="icon-btn cart-icon" aria-label="购物车">🛒</button>
+                <button class="login-btn" id="loginModalBtn">登录</button>
+            </div>
+        </header>
+
+        <!-- 轮播图 -->
+        <div class="carousel-container">
+            <div class="carousel-slideshow">
+                <div class="carousel-slide" style="background-image: url('img/hp1.jpg');"></div>
+                <div class="carousel-slide" style="background-image: url('img/hp2.jpg');"></div>
+                <div class="carousel-slide" style="background-image: url('img/hp3.jpg');"></div>
+                <div class="carousel-slide" style="background-image: url('img/hp4.jpg');"></div>
+            </div>
+            <div class="carousel-dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+
+        <!-- 热门图书 -->
+        <section class="hot-books-section">
+            <h2 class="section-title">🔥 热门图书推荐</h2>
+            <div class="books-grid">
+                <div class="book-card">
+                    <div class="book-img-wrapper">
+                        <img src="img/hp1.jpg" alt="哈利·波特与魔法石" class="book-cover">
+                    </div>
+                    <div class="book-info">
+                        <h3>哈利·波特与魔法石</h3>
+                        <p class="author">J.K.罗琳</p>
+                        <p class="price">¥49.8</p>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-img-wrapper">
+                        <img src="img/hp2.jpg" alt="哈利·波特与密室" class="book-cover">
+                    </div>
+                    <div class="book-info">
+                        <h3>哈利·波特与密室</h3>
+                        <p class="author">J.K.罗琳</p>
+                        <p class="price">¥52.0</p>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-img-wrapper">
+                        <img src="img/hp3.jpg" alt="哈利·波特与阿兹卡班囚徒" class="book-cover">
+                    </div>
+                    <div class="book-info">
+                        <h3>哈利·波特与阿兹卡班囚徒</h3>
+                        <p class="author">J.K.罗琳</p>
+                        <p class="price">¥55.5</p>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-img-wrapper">
+                        <img src="img/hp4.jpg" alt="哈利·波特与火焰杯" class="book-cover">
+                    </div>
+                    <div class="book-info">
+                        <h3>哈利·波特与火焰杯</h3>
+                        <p class="author">J.K.罗琳</p>
+                        <p class="price">¥62.0</p>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-img-wrapper">
+                        <img src="img/promo.jpg" alt="追风筝的人" class="book-cover">
+                    </div>
+                    <div class="book-info">
+                        <h3>追风筝的人</h3>
+                        <p class="author">卡勒德·胡赛尼</p>
+                        <p class="price">¥46.8</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部 -->
+        <footer class="social-footer">
+            <div class="social-icons">
+                <img src="img/qq.jpg" alt="QQ" class="social-img">
+                <img src="img/wechat.jpg" alt="微信" class="social-img">
+                <img src="img/weibo.jpg" alt="微博" class="social-img">
+            </div>
+            <p>© 2025 墨香书苑 | 品味书香 悦读人生</p>
+        </footer>
+    </div>
+
+    <!-- 登录/注册弹窗 -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="login">登录</button>
+                <button class="tab-btn" data-tab="register">注册</button>
+            </div>
+            <div id="loginForm" class="auth-form active-form">
+                <h3>欢迎回来</h3>
+                <div class="input-group">
+                    <label>邮箱 / 手机号</label>
+                    <input type="text" id="loginUsername" placeholder="请输入账号">
+                </div>
+                <div class="input-group">
+                    <label>密码</label>
+                    <input type="password" id="loginPassword" placeholder="请输入密码">
+                </div>
+                <button id="doLoginBtn" class="submit-auth-btn">登 录</button>
+                <p class="demo-tip">演示：任意账号密码均可登录</p>
+            </div>
+            <div id="registerForm" class="auth-form">
+                <h3>创建新账号</h3>
+                <div class="input-group">
+                    <label>用户名</label>
+                    <input type="text" id="regName" placeholder="昵称/用户名">
+                </div>
+                <div class="input-group">
+                    <label>邮箱</label>
+                    <input type="email" id="regEmail" placeholder="your@email.com">
+                </div>
+                <div class="input-group">
+                    <label>密码</label>
+                    <input type="password" id="regPassword" placeholder="至少6位">
+                </div>
+                <button id="doRegisterBtn" class="submit-auth-btn">注 册</button>
+                <p class="demo-tip">演示模式，注册即表示同意用户协议</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastMsg" class="toast-message"></div>
+
+    <script>
+        (function() {
+            const modal = document.getElementById('authModal');
+            const loginBtn = document.getElementById('loginModalBtn');
+            const closeSpan = document.querySelector('.close-modal');
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const loginFormDiv = document.getElementById('loginForm');
+            const registerFormDiv = document.getElementById('registerForm');
+            const doLogin = document.getElementById('doLoginBtn');
+            const doRegister = document.getElementById('doRegisterBtn');
+            const toast = document.getElementById('toastMsg');
+
+            function showToast(message, isError = false) {
+                toast.textContent = message;
+                toast.classList.add('show');
+                toast.style.backgroundColor = isError ? '#d9534f' : '#2c7a4d';
+                toast.style.color = 'white';
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2500);
+            }
+
+            function openModal() {
+                modal.style.display = 'flex';
+                switchTab('login');
+                document.getElementById('loginUsername').value = '';
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('regName').value = '';
+                document.getElementById('regEmail').value = '';
+                document.getElementById('regPassword').value = '';
+            }
+
+            function closeModal() {
+                modal.style.display = 'none';
+            }
+
+            function switchTab(tabId) {
+                if (tabId === 'login') {
+                    loginFormDiv.classList.add('active-form');
+                    registerFormDiv.classList.remove('active-form');
+                    tabBtns.forEach(btn => {
+                        btn.getAttribute('data-tab') === 'login' ? btn.classList.add('active') : btn.classList.remove('active');
+                    });
+                } else {
+                    registerFormDiv.classList.add('active-form');
+                    loginFormDiv.classList.remove('active-form');
+                    tabBtns.forEach(btn => {
+                        btn.getAttribute('data-tab') === 'register' ? btn.classList.add('active') : btn.classList.remove('active');
+                    });
+                }
+            }
+
+            function handleLogin() {
+                const username = document.getElementById('loginUsername').value.trim();
+                const pwd = document.getElementById('loginPassword').value.trim();
+                if (!username) { showToast('请输入账号/邮箱', true); return; }
+                if (!pwd) { showToast('请输入密码', true); return; }
+                showToast(`✨ 欢迎回来，${username}！登录成功`, false);
+                closeModal();
+                const loginButtonElem = document.getElementById('loginModalBtn');
+                loginButtonElem.textContent = `欢迎，${username.substring(0, 6)}`;
+                setTimeout(() => {
+                    if(loginButtonElem.textContent !== '登录') loginButtonElem.textContent = '登录';
+                }, 4000);
+            }
+
+            function handleRegister() {
+                const name = document.getElementById('regName').value.trim();
+                const email = document.getElementById('regEmail').value.trim();
+                const pwd = document.getElementById('regPassword').value.trim();
+                if (!name) { showToast('请输入用户名', true); return; }
+                if (!email) { showToast('请输入邮箱地址', true); return; }
+                if (!email.includes('@') || !email.includes('.')) { showToast('邮箱格式不正确', true); return; }
+                if (!pwd || pwd.length < 6) { showToast('密码至少6位', true); return; }
+                showToast(`🎉 注册成功！欢迎 ${name}，请登录`, false);
+                switchTab('login');
+                document.getElementById('loginUsername').value = email;
+                document.getElementById('loginPassword').value = '';
+                showToast(`账号已预填，请输入密码登录`, false);
+            }
+
+            loginBtn.addEventListener('click', openModal);
+            closeSpan.addEventListener('click', closeModal);
+            window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const tabVal = btn.getAttribute('data-tab');
+                    switchTab(tabVal);
+                });
+            });
+            doLogin.addEventListener('click', handleLogin);
+            doRegister.addEventListener('click', handleRegister);
+            
+            document.getElementById('loginPassword').addEventListener('keypress', (e) => { if(e.key === 'Enter') handleLogin(); });
+            document.getElementById('loginUsername').addEventListener('keypress', (e) => { if(e.key === 'Enter') handleLogin(); });
+            document.getElementById('regPassword').addEventListener('keypress', (e) => { if(e.key === 'Enter') handleRegister(); });
+        })();
+    </script>
+</body>
+</html>
